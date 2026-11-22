@@ -6183,7 +6183,6 @@ export const translationsSimpleNoArgs: Partial<Record<TranslationLocale, Partial
     messageRequestPending: 'Vaše žádost o komunikaci teď čeká na vyřízení.',
     messageRequestPendingDescription: 'Budete moci posílat hlasové zprávy a přílohy, jakmile příjemce schválí tuto žádost o komunikaci.',
     messageRequestsAcceptDescription: 'Odesláním zprávy tomuto uživateli automaticky přijmete jejich žádost o komunikaci a odhalíte jim své ID účtu.',
-    messageRequestsAccepted: 'Vaše žádost o komunikaci byla odsouhlasena.',
     messageRequestsClearAllExplanation: 'Jste si jisti, že chcete smazat všechny žádosti o komunikaci a pozvánky do skupin?',
     messageRequestsCommunities: 'Žádosti o komunikaci z komunit',
     messageRequestsCommunitiesDescription: 'Povolit žádosti o komunikaci zahájené prostřednictvím komunit.',
