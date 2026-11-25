@@ -215,6 +215,7 @@ export type TokenSimpleNoArgs =
   'callsEnded' |
   'callsErrorAnswer' |
   'callsErrorStart' |
+  'callsFullScreenExit' |
   'callsInProgress' |
   'callsIncomingUnknown' |
   'callsMissed' |
@@ -224,8 +225,12 @@ export type TokenSimpleNoArgs =
   'callsPermissionsRequiredDescription1' |
   'callsReconnecting' |
   'callsRinging' |
+  'callsScreenRecordingPermissionDescription' |
   'callsSessionCall' |
   'callsSettings' |
+  'callsShareScreen' |
+  'callsShareScreenNoSources' |
+  'callsStopSharing' |
   'callsVoiceAndVideo' |
   'callsVoiceAndVideoBeta' |
   'callsVoiceAndVideoModalDescription' |
