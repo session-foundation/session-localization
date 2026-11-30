@@ -332,6 +332,7 @@ export type TokenSimpleNoArgs =
   'conversationsCommunities' |
   'conversationsDelete' |
   'conversationsDeleted' |
+  'conversationsEmoji' |
   'conversationsEnter' |
   'conversationsEnterDescription' |
   'conversationsEnterNewLine' |
@@ -349,6 +350,8 @@ export type TokenSimpleNoArgs =
   'conversationsSpellCheck' |
   'conversationsSpellCheckDescription' |
   'conversationsStart' |
+  'conversationsUseSystemEmoji' |
+  'conversationsUseSystemEmojiDescription' |
   'copied' |
   'copy' |
   'create' |
