@@ -402,7 +402,10 @@ export class LocalizedStringBuilder<T extends MergedLocalizerTokens> extends Str
    */
   plainIt(): Omit<this, 'stripIt' | 'plainIt'> {
     this.keepLineBreaks = true;
-    this.stripIt();
+    // Stripping twice would escape the args twice, and they are only unescaped once.
+    if (!this.isStripped) {
+      this.stripIt();
+    }
     return this;
   }
 
