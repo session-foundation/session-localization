@@ -191,6 +191,34 @@ export type TokenSimpleNoArgs =
   'authenticateNotAccessed' |
   'authenticateToOpen' |
   'back' |
+  'backupChecking' |
+  'backupChoose' |
+  'backupChooseAnother' |
+  'backupDamaged' |
+  'backupDesktopOnly' |
+  'backupExport' |
+  'backupExportDescription' |
+  'backupExportFailed' |
+  'backupExportHeading' |
+  'backupExportHere' |
+  'backupExportNeedsPassword' |
+  'backupExportNoSpace' |
+  'backupExportPageDescription' |
+  'backupExporting' |
+  'backupIncomplete' |
+  'backupKeepSafe' |
+  'backupNewerVersion' |
+  'backupNotABackup' |
+  'backupPasswordPlaceholder' |
+  'backupRestore' |
+  'backupRestoreDescription' |
+  'backupRestoreFailed' |
+  'backupRestoreHere' |
+  'backupRestorePasswordPlaceholder' |
+  'backupRestoring' |
+  'backupSavedTo' |
+  'backupUnreadable' |
+  'backups' |
   'banAndUnbanUsers' |
   'banDeleteAll' |
   'banErrorFailed' |
@@ -444,6 +472,7 @@ export type TokenSimpleNoArgs =
   'donateSessionDescription' |
   'donateSessionHelp' |
   'done' |
+  'dontRemindMe' |
   'download' |
   'downloading' |
   'draft' |
@@ -481,6 +510,7 @@ export type TokenSimpleNoArgs =
   'errorNoLookupOns' |
   'errorUnknown' |
   'errorUnregisteredOns' |
+  'export' |
   'failedToDownload' |
   'failures' |
   'feedback' |
@@ -775,6 +805,7 @@ export type TokenSimpleNoArgs =
   'passwordError' |
   'passwordErrorMatch' |
   'passwordFailed' |
+  'passwordForgetWarning' |
   'passwordIncorrect' |
   'passwordNewConfirm' |
   'passwordRemove' |
@@ -1043,6 +1074,16 @@ export type TokenSimpleNoArgs =
   'searchMatchesNone' |
   'searchMembers' |
   'searchSearching' |
+  'secureAccountPasswordDescription' |
+  'secureAccountPasswordFilesOnlyDescription' |
+  'secureAccountPasswordKeychainDescription' |
+  'secureAccountRecoveryDescription' |
+  'secureAccountSaveRecoveryFirst' |
+  'secureAccountSetAppPassword' |
+  'secureAccountSkipNoRemind' |
+  'secureAccountSkipRemind' |
+  'secureAccountSkipTitle' |
+  'secureAccountTitle' |
   'select' |
   'selectAll' |
   'selectAppIcon' |
@@ -1204,6 +1245,7 @@ export type TokenSimpleWithArgs =
   'attachmentsNotificationGroup' |
   'attachmentsSendTo' |
   'attachmentsTapToDownload' |
+  'backupFrom' |
   'blockBlockedUser' |
   'blockDescription' |
   'blockUnblockName' |
@@ -1505,6 +1547,7 @@ export type TokensSimpleAndArgs = {
    attachmentsNotificationGroup: WithAuthor & WithEmoji,
    attachmentsSendTo: WithName,
    attachmentsTapToDownload: WithFileType,
+   backupFrom: WithDate,
    blockBlockedUser: WithName,
    blockDescription: WithName,
    blockUnblockName: WithName,
