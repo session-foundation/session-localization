@@ -345,6 +345,7 @@ export class LocalizedStringBuilder<T extends MergedLocalizerTokens> extends Str
   private readonly token: T;
   private args?: ArgsFromToken<T>;
   private isStripped = false;
+  private keepLineBreaks = false;
   private isEnglishForced = false;
 
   private readonly renderStringAsToken: boolean;
@@ -395,6 +396,19 @@ export class LocalizedStringBuilder<T extends MergedLocalizerTokens> extends Str
     return this;
   }
 
+  /**
+   * Like `stripIt`, but `<br/>` becomes a line break instead of nothing, for text shown where
+   * there is no HTML but line breaks are kept, such as a native dialog.
+   */
+  plainIt(): Omit<this, 'stripIt' | 'plainIt'> {
+    this.keepLineBreaks = true;
+    // Stripping twice would escape the args twice, and they are only unescaped once.
+    if (!this.isStripped) {
+      this.stripIt();
+    }
+    return this;
+  }
+
   private postProcessStrippedString(str: string): string {
     if (isRunningInPlaywright()) {
       // Special case for when running in playwright (those files are reused for session-appium & session-playwright as is).
@@ -402,7 +416,8 @@ export class LocalizedStringBuilder<T extends MergedLocalizerTokens> extends Str
       // " <br/><br/>" and "<br/>" both become a single space
       return str.replace(/\s*(<br\s*\/?>[\s]*)+/gi, ' ').replace(/<[^>]*>/g, '');
     }
-    const strippedString = str.replaceAll(/<[^>]*>/g, '');
+    const withLineBreaks = this.keepLineBreaks ? str.replaceAll(/<br\s*\/?>/gi, '\n') : str;
+    const strippedString = withLineBreaks.replaceAll(/<[^>]*>/g, '');
     return deSanitizeHtmlTags(strippedString, '\u200B');
   }
 
@@ -548,6 +563,23 @@ export function tStripped<T extends MergedLocalizerTokens>(
     builder.withArgs(args[0]);
   }
   return builder.toString();
+}
+
+/**
+ * The string as plain text: `<br/>` becomes a line break and every other tag is dropped. For text
+ * shown where there is no HTML but line breaks are kept, such as a native dialog. `tStripped` drops
+ * `<br/>` too, which runs paragraphs together there.
+ */
+export function tPlain<T extends MergedLocalizerTokens>(
+  token: T,
+  ...args: ArgsFromToken<T> extends undefined ? [] : [args: ArgsFromToken<T>]
+): string {
+  const builder = new LocalizedStringBuilder<T>(token);
+  if (args.length) {
+    builder.withArgs(args[0]);
+  }
+  // After the args, so the tags they contain are kept as text rather than stripped.
+  return builder.plainIt().toString();
 }
 
 export type LocalizerHtmlTag = 'div' | 'span';
