@@ -1110,7 +1110,7 @@ export type TokenSimpleNoArgs =
   'theReturn' |
   'themePreview' |
   'thisCommunity' |
-  'toggleConversationList.' |
+  'toggleConversationList' |
   'toggleEmojiPicker' |
   'toggleReactionBarMessage' |
   'toggleReplyMessage' |

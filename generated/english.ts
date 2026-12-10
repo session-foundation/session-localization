@@ -1048,7 +1048,7 @@ export const enSimpleNoArgs = {
   theReturn: 'Return',
   themePreview: 'Theme Preview',
   thisCommunity: 'This Community',
-  'toggleConversationList.': 'Toggle Conversation List',
+  toggleConversationList: 'Toggle Conversation List',
   toggleEmojiPicker: 'Toggle Emoji Picker',
   toggleReactionBarMessage: 'Toggle Reaction Bar for Message',
   toggleReplyMessage: 'Toggle Reply for Message',
