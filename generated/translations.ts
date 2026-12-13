@@ -6539,6 +6539,7 @@ export const translationsSimpleNoArgs: Partial<Record<TranslationLocale, Partial
     searchMatchesNone: 'Nebyly nalezeny žádné výsledky.',
     searchMembers: 'Prohledat členy',
     searchSearching: 'Vyhledávání...',
+    secureAccountPasswordFilesOnlyDescription: 'Vaše zprávy na tomto počítači jsou uzamčeny klíčem vašeho systému, který zastaví někoho s kopií vašich souborů, ale nezabrání přístupu ostatním aplikacím na tomto počítači. Heslo přidá zámek jehož klíč znáte jen vy.',
     select: 'Vybrat',
     selectAll: 'Vybrat vše',
     selectAppIcon: 'Vybrat ikonu aplikace',
