@@ -103,6 +103,8 @@ export type TokenSimpleNoArgs =
   'adminStatusYou' |
   'admins' |
   'allow' |
+  'announcementInterfoldDescription' |
+  'announcementInterfoldTitle' |
   'anonymous' |
   'appIcon' |
   'appIconAndNameChange' |
@@ -498,6 +500,8 @@ export type TokenSimpleNoArgs =
   'enter' |
   'enterPasswordDescription' |
   'enterPasswordTooltip' |
+  'entityInterfold' |
+  'entityInterfoldFoundation' |
   'entityRangeproof' |
   'entityStf' |
   'entityStfShort' |
